@@ -33,8 +33,10 @@ st.set_page_config(page_title="Churn Guard | 이탈 예측 & 쿠폰 ROI",
                    page_icon="🛡️", layout="wide")
 
 PASSWORD = "kmis"
-DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                         "data", "Telco-Customer-Churn.csv")
+_BASE = os.path.dirname(os.path.abspath(__file__))
+_CANDIDATES = [os.path.join(_BASE, "Telco-Customer-Churn.csv"),
+               os.path.join(_BASE, "data", "Telco-Customer-Churn.csv")]
+DATA_PATH = next((p for p in _CANDIDATES if os.path.isfile(p)), _CANDIDATES[0])
 NUM = ["tenure", "MonthlyCharges", "TotalCharges"]
 CAT = ["gender", "SeniorCitizen", "Partner", "Dependents", "PhoneService",
        "MultipleLines", "InternetService", "OnlineSecurity", "OnlineBackup",
